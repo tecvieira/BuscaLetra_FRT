@@ -145,6 +145,37 @@
             font-size: 13px
         }
 
+        .home-button {
+            display: inline-flex
+        }
+
+        .home-button a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 16px;
+            border: 1px solid var(--blue);
+            border-radius: 9px;
+            background: var(--blue);
+            color: white;
+            font-weight: 650;
+            text-decoration: none;
+            box-shadow: 0 4px 12px #175cd32b;
+            transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease
+        }
+
+        .home-button a:hover {
+            background: #104aa8;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px #175cd340
+        }
+
+        .home-button a:focus-visible {
+            outline: 3px solid #a9c9ff;
+            outline-offset: 3px
+        }
+
         .actions,
         .toolbar {
             margin-top: 15px
@@ -232,6 +263,7 @@
     <header>
         <h1>Cadastro de Veículos</h1>
         <p>Consulta da letra e da versão vinculadas a cada carro</p>
+
     </header>
 
     <main class="wrap">
@@ -240,7 +272,9 @@
                 <div>
                     <h2>Listagem de veículos com FRT.</h2>
                 </div>
-                <button class="secondary" type="button" id="backBtn">← Página Inicial</button>
+                <div class="home-button">
+                    <a href="index.html">Página Inicial</a>
+                </div>
             </div>
         </section>
 
@@ -263,7 +297,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                         <tr>
+                        <tr>
                             <td>47457</td>
                             <td>G</td>
                             <td>Versão 12</td>
