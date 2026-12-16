@@ -1,6 +1,6 @@
 # BuscaLetra_FRT
 
-Sistema web serve para identificar o arquivo de programação FRT correto a partir das vistas instaladas no veículo.
+Sistema web local, serve para identificar o arquivo de programação FRT correto a partir das vistas instaladas no veículo.
 
 ## Para que serve
 
