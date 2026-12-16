@@ -245,36 +245,6 @@
         </section>
 
         <section class="card">
-            <h2>Adicionar veículo</h2>
-            <p class="sub">Associe o nome do carro à letra do painel e à versão.</p>
-            <form id="vehicleForm">
-                <input type="hidden" id="editId">
-                <div class="formgrid">
-                    <div>
-                        <label for="car">Carro *</label>
-                        <input id="car" required maxlength="80" placeholder="Ex.: Modelo do veículo">
-                    </div>
-                    <div>
-                        <label for="letter">Letra *</label>
-                        <input id="letter" required maxlength="12" placeholder="Ex.: A">
-                    </div>
-                    <div>
-                        <label for="version">Versão *</label>
-                        <select id="version" required>
-                            <option value="">Selecione</option>
-                            <option value="VERSÃO 11">VERSÃO 11</option>
-                            <option value="VERSÃO 12">VERSÃO 12</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="actions">
-                    <button class="primary" type="submit" id="saveBtn">Salvar veículo</button>
-                    <button class="secondary" type="button" id="cancelEdit" hidden>Cancelar edição</button>
-                </div>
-            </form>
-        </section>
-
-        <section class="card">
             <h2>Veículos cadastrados</h2>
             <p class="sub">Busca rápida por veículo, letra ou versão</p>
             <div class="toolbar">
@@ -289,7 +259,7 @@
                             <th>Carro</th>
                             <th>Letra</th>
                             <th>Versão</th>
-                            <th>Ações</th>
+                            <th>Observação</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -297,10 +267,7 @@
                             <td>47457</td>
                             <td>G</td>
                             <td>Versão 12</td>
-                            <td>
-                                <button class="secondary small" type="button" onclick="editVehicle(1)">Editar</button>
-                                <button class="danger small" type="button" onclick="deleteVehicle(1)">Excluir</button>
-                            </td>
+                            <td>*</td>
                         </tr>
                     </tbody>
                 </table>
