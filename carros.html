@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cadastro de Veículos — FRT</title>
+    <style>
+        :root {
+            --bg: #f3f6fb;
+            --card: #fff;
+            --ink: #182338;
+            --muted: #66748a;
+            --line: #dfe6ef;
+            --blue: #175cd3;
+            --blue2: #eaf2ff;
+            --red: #c43232;
+            --shadow: 0 8px 26px #1d35570d
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+        }
+
+        header {
+            background: linear-gradient(120deg, #102d54, #175cd3);
+            color: white;
+            padding: 25px max(20px, calc((100% - 1200px)/2));
+        }
+
+        header h1 {
+            font-size: clamp(21px, 3vw, 29px);
+            margin: 0 0 5px
+        }
+
+        header p {
+            margin: 0;
+            color: #dce8ff
+        }
+
+        .wrap {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 18px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow)
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin: 0 0 5px
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0 0 17px;
+            font-size: 13px
+        }
+
+        .header-row,
+        .actions,
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .header-row {
+            justify-content: space-between
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 650;
+            color: #3c4b62;
+            margin-bottom: 5px
+        }
+
+        input,
+        select {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 11px;
+            background: white;
+            color: var(--ink);
+            font: inherit;
+            min-width: 0
+        }
+
+        input:focus,
+        select:focus {
+            outline: 3px solid #d8e7ff;
+            border-color: var(--blue)
+        }
+
+        button {
+            border: 0;
+            border-radius: 9px;
+            padding: 10px 15px;
+            font-weight: 650;
+            cursor: pointer;
+            font-size: 14px
+        }
+
+        button.primary {
+            background: var(--blue);
+            color: white
+        }
+
+        button.secondary {
+            background: #eaf0f8;
+            color: #243650
+        }
+
+        button.danger {
+            background: #fff0f0;
+            color: var(--red)
+        }
+
+        button.small {
+            padding: 7px 10px;
+            font-size: 13px
+        }
+
+        .actions,
+        .toolbar {
+            margin-top: 15px
+        }
+
+        .toolbar input {
+            max-width: 340px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .tablewrap {
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 10px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            background: white
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 11px 10px;
+            border-bottom: 1px solid var(--line);
+            font-size: 13px
+        }
+
+        th {
+            background: #f2f5fa;
+            color: #44536a;
+            position: sticky;
+            top: 0
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--blue2);
+            color: #174ea6;
+            border-radius: 20px;
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 10px 0 30px
+        }
+
+        @media(max-width:560px) {
+            .wrap {
+                padding: 0 12px;
+                margin: 14px auto
+            }
+
+            .card {
+                padding: 15px
+            }
+
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .actions button {
+                flex: 1
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Cadastro de Veículos</h1>
+        <p>Consulta da letra e da versão vinculadas a cada carro</p>
+    </header>
+
+    <main class="wrap">
+        <section class="card">
+            <div class="header-row">
+                <div>
+                    <h2>Adicionar veículo</h2>
+                    <p class="sub">Associe o nome do carro à letra do painel e à versão.</p>
+                </div>
+                <button class="secondary" type="button" id="backBtn">← Voltar ao index</button>
+            </div>
+
+            <form id="vehicleForm">
+                <input type="hidden" id="editId">
+                <div class="formgrid">
+                    <div>
+                        <label for="car">Carro *</label>
+                        <input id="car" required maxlength="80" placeholder="Ex.: Modelo do veículo">
+                    </div>
+                    <div>
+                        <label for="letter">Letra *</label>
+                        <input id="letter" required maxlength="12" placeholder="Ex.: A">
+                    </div>
+                    <div>
+                        <label for="version">Versão *</label>
+                        <select id="version" required>
+                            <option value="">Selecione</option>
+                            <option value="VERSÃO 11">VERSÃO 11</option>
+                            <option value="VERSÃO 12">VERSÃO 12</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="primary" type="submit" id="saveBtn">Salvar veículo</button>
+                    <button class="secondary" type="button" id="cancelEdit" hidden>Cancelar edição</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Veículos cadastrados</h2>
+            <p class="sub">Os dados ficam armazenados neste navegador.</p>
+            <div class="toolbar">
+                <input id="filter" placeholder="Pesquisar carro, letra ou versão...">
+                <span class="muted" id="recordCount"></span>
+            </div>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Carro</th>
+                            <th>Letra</th>
+                            <th>Versão</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehicleRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="footer">Sistema local · Os dados ficam armazenados no navegador deste dispositivo.</div>
+    </main>
+
+    <script>
+        const STORAGE = 'consulta_veiculos_frt_v1';
+
+        function load() {
+            try {
+                const value = JSON.parse(localStorage.getItem(STORAGE));
+                return Array.isArray(value) ? value : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        let vehicles = load();
+
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[char]));
+        }
+
+        function save() {
+            localStorage.setItem(STORAGE, JSON.stringify(vehicles));
+            render();
+        }
+
+        function norm(value) {
+            return String(value ?? '').trim().toUpperCase();
+        }
+
+        function render() {
+            const query = norm(document.getElementById('filter').value);
+            const filtered = vehicles.filter(vehicle =>
+                [vehicle.car, vehicle.letter, vehicle.version].join(' ').toUpperCase().includes(query)
+            );
+
+            document.getElementById('recordCount').textContent =
+                `${filtered.length} de ${vehicles.length} veículo(s)`;
+
+            document.getElementById('vehicleRows').innerHTML = filtered.map(vehicle => `
+                <tr>
+                    <td><b>${esc(vehicle.car)}</b></td>
+                    <td><span class="badge">${esc(vehicle.letter)}</span></td>
+                    <td>${esc(vehicle.version)}</td>
+                    <td>
+                        <button class="secondary small" type="button" onclick="editVehicle(${vehicle.id})">Editar</button>
+                        <button class="danger small" type="button" onclick="deleteVehicle(${vehicle.id})">Excluir</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="4" class="muted">Nenhum veículo cadastrado.</td></tr>';
+        }
+
+        document.getElementById('vehicleForm').addEventListener('submit', event => {
+            event.preventDefault();
+
+            const editId = document.getElementById('editId').value;
+            const vehicle = {
+                id: editId ? Number(editId) : Date.now(),
+                car: document.getElementById('car').value.trim(),
+                letter: document.getElementById('letter').value.trim().toUpperCase(),
+                version: document.getElementById('version').value
+            };
+
+            if (editId) {
+                vehicles = vehicles.map(item => item.id === Number(editId) ? vehicle : item);
+            } else {
+                vehicles.push(vehicle);
+            }
+
+            resetForm();
+            save();
+        });
+
+        function resetForm() {
+            document.getElementById('vehicleForm').reset();
+            document.getElementById('editId').value = '';
+            document.getElementById('saveBtn').textContent = 'Salvar veículo';
+            document.getElementById('cancelEdit').hidden = true;
+        }
+
+        window.editVehicle = id => {
+            const vehicle = vehicles.find(item => item.id === id);
+            if (!vehicle) return;
+
+            document.getElementById('editId').value = String(vehicle.id);
+            document.getElementById('car').value = vehicle.car;
+            document.getElementById('letter').value = vehicle.letter;
+            document.getElementById('version').value = vehicle.version;
+            document.getElementById('saveBtn').textContent = 'Atualizar veículo';
+            document.getElementById('cancelEdit').hidden = false;
+            document.getElementById('car').focus();
+        };
+
+        window.deleteVehicle = id => {
+            const vehicle = vehicles.find(item => item.id === id);
+            if (!vehicle) return;
+            if (!confirm(`Excluir o veículo ${vehicle.car}?`)) return;
+
+            vehicles = vehicles.filter(item => item.id !== id);
+            if (document.getElementById('editId').value === String(id)) resetForm();
+            save();
+        };
+
+        document.getElementById('cancelEdit').addEventListener('click', resetForm);
+        document.getElementById('filter').addEventListener('input', render);
+        document.getElementById('backBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        render();
+    </script>
+</body>
+
+</html>

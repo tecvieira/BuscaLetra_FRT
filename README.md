@@ -40,6 +40,7 @@ Também é possível separar as cinco vistas por tabulação ou por vírgula. Ca
 
 - Consulta rápida pelas cinco vistas do painel.
 - Consulta em lote de até 15 configurações.
+- Cadastro de veículos, com carro, letra e versão em [carros.html](carros.html).
 - Cadastro de novos painéis e letras identificadoras.
 - Edição e exclusão de registros.
 - Pesquisa por letra, versão ou vista.
@@ -81,6 +82,7 @@ Não é necessária instalação de dependências.
 ## Estrutura do projeto
 
 - `index.html`: interface, base inicial, consultas, cadastro, relatórios e backup.
+- `carros.html`: tabela de veículos com carro, letra e versão.
 - `LICENSE`: licença MIT do projeto.
 
 ## Licença
