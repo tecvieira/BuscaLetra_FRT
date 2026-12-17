@@ -811,34 +811,6 @@
     </main>
 
     <script>
-        const STORAGE = 'consulta_veiculos_frt_v1';
-
-        function load() {
-            try {
-                const value = JSON.parse(localStorage.getItem(STORAGE));
-                return Array.isArray(value) ? value : [];
-            } catch (error) {
-                return [];
-            }
-        }
-
-        let vehicles = load();
-
-        function esc(value) {
-            return String(value ?? '').replace(/[&<>"']/g, char => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            }[char]));
-        }
-
-        function save() {
-            localStorage.setItem(STORAGE, JSON.stringify(vehicles));
-            render();
-        }
-
         function norm(value) {
             return String(value ?? '')
                 .normalize('NFD')
@@ -847,85 +819,30 @@
                 .toUpperCase();
         }
 
+        const filter = document.getElementById('filter');
+        const recordCount = document.getElementById('recordCount');
+        const tableBody = document.querySelector('.tablewrap tbody');
+        const rows = Array.from(tableBody.rows);
+        const noResults = document.createElement('tr');
+        noResults.innerHTML = '<td colspan="4" class="muted">Nenhum veículo encontrado.</td>';
+        noResults.hidden = true;
+        tableBody.append(noResults);
+
         function render() {
-            const query = norm(document.getElementById('filter').value);
-            const filtered = vehicles.filter(vehicle =>
-                [vehicle.car, vehicle.letter, vehicle.version].some(value => norm(value).includes(query))
-            );
+            const query = norm(filter.value);
+            let visibleCount = 0;
 
-            document.getElementById('recordCount').textContent =
-                `${filtered.length} de ${vehicles.length} veículo(s)`;
+            rows.forEach(row => {
+                const matches = norm(row.textContent).includes(query);
+                row.hidden = !matches;
+                if (matches) visibleCount++;
+            });
 
-            document.getElementById('vehicleRows').innerHTML = filtered.map(vehicle => `
-                <tr>
-                    <td><b>${esc(vehicle.car)}</b></td>
-                    <td><span class="badge">${esc(vehicle.letter)}</span></td>
-                    <td>${esc(vehicle.version)}</td>
-                    <td>
-                        <button class="secondary small" type="button" onclick="editVehicle(${vehicle.id})">Editar</button>
-                        <button class="danger small" type="button" onclick="deleteVehicle(${vehicle.id})">Excluir</button>
-                    </td>
-                </tr>
-            `).join('') || '<tr><td colspan="4" class="muted">Nenhum veículo cadastrado.</td></tr>';
+            noResults.hidden = visibleCount > 0;
+            recordCount.textContent = `${visibleCount} de ${rows.length} veículo(s)`;
         }
 
-        document.getElementById('vehicleForm').addEventListener('submit', event => {
-            event.preventDefault();
-
-            const editId = document.getElementById('editId').value;
-            const vehicle = {
-                id: editId ? Number(editId) : Date.now(),
-                car: document.getElementById('car').value.trim(),
-                letter: document.getElementById('letter').value.trim().toUpperCase(),
-                version: document.getElementById('version').value
-            };
-
-            if (editId) {
-                vehicles = vehicles.map(item => item.id === Number(editId) ? vehicle : item);
-            } else {
-                vehicles.push(vehicle);
-            }
-
-            resetForm();
-            save();
-        });
-
-        function resetForm() {
-            document.getElementById('vehicleForm').reset();
-            document.getElementById('editId').value = '';
-            document.getElementById('saveBtn').textContent = 'Salvar veículo';
-            document.getElementById('cancelEdit').hidden = true;
-        }
-
-        window.editVehicle = id => {
-            const vehicle = vehicles.find(item => item.id === id);
-            if (!vehicle) return;
-
-            document.getElementById('editId').value = String(vehicle.id);
-            document.getElementById('car').value = vehicle.car;
-            document.getElementById('letter').value = vehicle.letter;
-            document.getElementById('version').value = vehicle.version;
-            document.getElementById('saveBtn').textContent = 'Atualizar veículo';
-            document.getElementById('cancelEdit').hidden = false;
-            document.getElementById('car').focus();
-        };
-
-        window.deleteVehicle = id => {
-            const vehicle = vehicles.find(item => item.id === id);
-            if (!vehicle) return;
-            if (!confirm(`Excluir o veículo ${vehicle.car}?`)) return;
-
-            vehicles = vehicles.filter(item => item.id !== id);
-            if (document.getElementById('editId').value === String(id)) resetForm();
-            save();
-        };
-
-        document.getElementById('cancelEdit').addEventListener('click', resetForm);
-        document.getElementById('filter').addEventListener('input', render);
-        document.getElementById('backBtn').addEventListener('click', () => {
-            window.location.href = 'index.html';
-        });
-
+        filter.addEventListener('input', render);
         render();
     </script>
 </body>
